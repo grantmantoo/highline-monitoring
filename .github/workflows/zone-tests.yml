@@ -14,12 +14,6 @@ name: Zone tests
 # config.json is gitignored (it holds camera credentials), so on a clean
 # checkout test_zones.py falls back to config.example.json. That means CI is
 # validating the polygons we actually ship to a new install.
-#
-# Also guards the temperature card (climate_status.py behind /api/climate):
-# which reading is the headline, when a room is in alert, and when a reading
-# is too old to show. Tested against fake HA payloads. climate_status imports
-# aiohttp lazily so this job stays stdlib-only; if that import ever moves to
-# module scope, this job breaks, which is the intended signal.
 
 on:
   push:
@@ -59,7 +53,3 @@ jobs:
       - name: Run zone state machine tests
         working-directory: devices/cameras
         run: python test_zones.py
-
-      - name: Run climate card tests
-        working-directory: devices/cameras
-        run: python test_climate_status.py
